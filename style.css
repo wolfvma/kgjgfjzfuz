@@ -1,0 +1,2006 @@
+/* =============== OSNOVNE POSTAVKE =============== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #240b36 0%, #000000 90%);
+    /* Unified Deep Purple -> Black */
+    color: #f5f5f5;
+    line-height: 1.6;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* RGB glow preko cijele stranice */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(255, 0, 128, 0.1), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(0, 255, 255, 0.1), transparent 55%);
+    mix-blend-mode: screen;
+    z-index: -1;
+}
+
+/* Layout helpers */
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* =============== HEADER =============== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(36, 11, 54, 0.85);
+    /* Semi-transparent matching purple */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(14px);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+/* =============== LOGO =============== */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.logo-main {
+    font-size: 15px;
+    background: linear-gradient(120deg, #ff007a, #ffd600, #00f0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo-sub {
+    font-size: 11px;
+    background: linear-gradient(120deg, #00f0ff, #9b5bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* =============== NAV =============== */
+
+.nav {
+    display: flex;
+    gap: 18px;
+    font-size: 14px;
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #e5e5ff;
+    opacity: 0.8;
+    position: relative;
+    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff007a, #ffd600, #00f0ff);
+    transition: width 0.2s ease;
+}
+
+.nav a:hover {
+    opacity: 1;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Šareni tekst na hover za sve osim glavnog Kontakt dugmeta */
+.nav a:not(.nav-contact):hover {
+    opacity: 1;
+    transform: translateY(-1px);
+    color: transparent;
+    background-image: linear-gradient(120deg, #ff007a, #ffd600, #00f0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* Kontakt dugme – RGB pill (desktop) */
+.nav a.nav-contact {
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff007a, #ff7a00, #ffd600, #00f0ff, #7b61ff);
+    background-size: 200% 200%;
+    color: #050509;
+    font-weight: 700;
+    opacity: 1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    border: none;
+    margin-left: 4px;
+    animation: contactGlow 8s ease-in-out infinite alternate;
+}
+
+.nav a.nav-contact::after {
+    display: none;
+}
+
+.nav a.nav-contact:hover {
+    transform: translateY(-1px) scale(1.02);
+    filter: brightness(1.06);
+}
+
+@keyframes contactGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* =============== NAV TOGGLE (MOBILNI) =============== */
+
+.nav-toggle {
+    display: none;
+    /* desktop – sakriven */
+    width: 38px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    margin-left: auto;
+    z-index: 31;
+}
+
+.nav-icon {
+    display: block;
+    font-size: 24px;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 0, 122, 0.9));
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.nav-toggle.open .nav-icon {
+    transform: scale(1.1) rotate(-8deg);
+    filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.9));
+}
+
+/* =============== HERO =============== */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: saturate(1.3) contrast(1.05);
+    transform: scale(1.03);
+}
+
+/* RGB overlay */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, rgba(255, 0, 122, 0.38), transparent 55%),
+        radial-gradient(circle at top right, rgba(0, 240, 255, 0.3), transparent 60%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.8), #020308 80%);
+}
+
+.hero-content {
+    position: relative;
+    padding: 120px 0 80px;
+    max-width: 640px;
+}
+
+/* RGB naslov */
+.hero h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    background: linear-gradient(120deg, #ff007a, #ff7a00, #ffd600, #00f0ff, #7b61ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    font-size: 16px;
+    max-width: 520px;
+    margin-bottom: 28px;
+    color: #f3f2ff;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =============== DUGMAD =============== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.1s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Glavno dugme – RGB gradient */
+.btn-primary {
+    background: linear-gradient(135deg, #ff007a, #ff7a00, #ffd600, #00f0ff);
+    color: #050509;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.95);
+}
+
+/* Outline – cyan/pink */
+.btn-outline {
+    border-color: #00f0ff;
+    color: #00f0ff;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.btn-outline:hover {
+    background: radial-gradient(circle at top left, rgba(0, 240, 255, 0.2), transparent 60%);
+    transform: translateY(-1px);
+}
+
+/* Ghost – staklo */
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+.btn.full-width {
+    width: 100%;
+}
+
+/* =============== SEKCIJE =============== */
+
+.section {
+    min-height: 80vh;
+    padding: 80px 0;
+    background: transparent;
+    /* Changed to transparent to show body gradient */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+}
+
+.section-dark {
+    background: radial-gradient(circle at top, #121221, #050509 70%);
+}
+
+/* RGB naslov + underline */
+/* UNIFIED SECTION TITLE STYLE */
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ff0080, #7928ca);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 0;
+}
+
+/* Decorative Underline */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff0080, #7928ca, #ff0080);
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+.section-intro {
+    max-width: 620px;
+    margin-bottom: 32px;
+    color: #d4d3ff;
+}
+
+/* =============== O MENI =============== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.about-text p+p {
+    margin-top: 10px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    list-style: none;
+}
+
+.tag-list li {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 240, 255, 0.65);
+    background: radial-gradient(circle at top left, rgba(255, 0, 122, 0.25), rgba(0, 0, 0, 0.9));
+}
+
+.about-photo img {
+    width: 100%;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.95);
+    object-fit: cover;
+}
+
+/* =============== REZERVACIJE =============== */
+
+.reservation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.reservation-options h3,
+.reservation-form h3 {
+    margin-bottom: 10px;
+}
+
+.reservation-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.reservation-list a {
+    color: #00f0ff;
+    text-decoration: none;
+}
+
+.reservation-list a:hover {
+    text-decoration: underline;
+}
+
+/* =============== FORMA =============== */
+
+form {
+    background: radial-gradient(circle at top, rgba(0, 240, 255, 0.15), #050509);
+    border-radius: 18px;
+    padding: 18px 18px 20px;
+    border: 1px solid rgba(255, 0, 122, 0.5);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9);
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.form-row.two-cols {
+    flex-direction: row;
+    gap: 10px;
+}
+
+.form-row.two-cols>div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 13px;
+    color: #e4e3ff;
+}
+
+input,
+textarea {
+    background: #05040c;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 9px 10px;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #00f0ff;
+    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.4);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* =============== LOKACIJA & KONTAKT =============== */
+
+.location-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.highlight {
+    margin-top: 10px;
+    background: linear-gradient(120deg, #ff007a, #ffd600, #00f0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 600;
+}
+
+.contact-block {
+    background: radial-gradient(circle at top, rgba(255, 0, 122, 0.2), #050509);
+    border-radius: 16px;
+    border: 1px solid rgba(0, 240, 255, 0.6);
+    padding: 16px 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9);
+}
+
+.contact-block a {
+    color: #00f0ff;
+    text-decoration: none;
+}
+
+.contact-block a:hover {
+    text-decoration: underline;
+}
+
+/* =============== FOOTER =============== */
+
+.site-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #050509;
+}
+
+.footer-inner {
+    padding: 14px 0 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #b4b3d9;
+}
+
+
+/* =============== MOBILNI PRIKAZ =============== */
+
+@media (max-width: 900px) {
+
+    .header-inner {
+        position: relative;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* NAV kao dropdown ispod headera */
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #050509;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 20px 16px;
+        gap: 12px;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+        z-index: 30;
+    }
+
+    .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav a {
+        padding: 4px 0;
+    }
+
+    /* Kontakt u burger meniju kao običan link, ne ogromno dugme */
+    .nav a.nav-contact {
+        background: none;
+        box-shadow: none;
+        padding: 4px 0;
+        margin: 0;
+        color: #ff007a;
+    }
+}
+
+
+/* =============== INTERACTIVE COCKTAILS GRID =============== */
+
+/* COCKTAILS GRID - 5 Columns Desktop */
+.cocktails-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    padding: 0;
+    /* Reduced padding */
+    margin-top: 10px;
+    /* Reduced margin */
+}
+
+/* CARD SIZE - Smaller for density */
+.cocktail-card {
+    position: relative;
+    height: 250px;
+    /* Reduced specific height */
+    background: transparent;
+    z-index: 1;
+}
+
+/* INNER CARD - The Scalable Element */
+.card-inner {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, z-index 0s;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* SCALING LOGIC (Desktop) */
+@media (min-width: 601px) {
+    .cocktail-card:hover {
+        z-index: 100;
+        /* Parent z-index boost */
+    }
+
+    .cocktail-card:hover .card-inner {
+        transform: scale(1.4) translateY(-20px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        border-color: rgba(0, 240, 255, 0.6);
+        z-index: 100;
+    }
+
+    /* Transform Origins for Desktop (5 cols) to prevent edge cut-off */
+    .cocktail-card:nth-child(5n+1) .card-inner {
+        transform-origin: left center;
+    }
+
+    .cocktail-card:nth-child(5n) .card-inner {
+        transform-origin: right center;
+    }
+
+    /* Middle ones default to center */
+}
+
+/* 4. Background Image */
+.card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* Zoom background on expand */
+.cocktail-card:hover .card-bg,
+.cocktail-card.active .card-bg {
+    transform: scale(1.15);
+    /* Increased scale slightly for visibility */
+}
+
+/* Overlay gradient - Darker at top (for title) and bottom (for desc) */
+.card-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(0, 0, 0, 0.1) 40%,
+            rgba(0, 0, 0, 0.9) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 5. Content Layout */
+.card-content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Space between Title (top) and Desc (bottom) */
+}
+
+/* CONTENT VISIBILITY */
+.cocktail-card h3 {
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+    margin: 5px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 5;
+}
+
+/* Scale fix for font size on desktop hover */
+.cocktail-card:hover h3 {
+    color: #00f0ff;
+    /* When card scales 1.4, font effectively scales too. 
+       We might want it slightly visibly larger/different color */
+}
+
+.card-desc {
+    display: block;
+    font-size: 10px;
+    /* Small base, scales up with card */
+    line-height: 1.3;
+    color: #ddd;
+    text-align: center;
+    padding: 0 10px 10px;
+
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+}
+
+/* Show description on expand */
+.cocktail-card:hover .card-desc,
+.cocktail-card.active .card-desc {
+    opacity: 1;
+    height: auto;
+    margin-top: 5px;
+}
+
+
+.cocktail-card.full-width {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    .slider-container {
+        aspect-ratio: 4/3;
+    }
+
+    .about-grid,
+    .reservation-layout,
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* COCKTAIL CARD MOBILE ADJUSTMENTS */
+    /* MOBILE OVERRIDES (3 cols) */
+    .cocktails-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .cocktail-card {
+        height: 180px;
+        /* Very small on mobile */
+    }
+
+    /* Mobile Interaction (Tap) - Highlight only, actual expand handles by JS Overlay */
+    /* Remove strict caching/trapping styles */
+    .cocktail-card.active .card-inner {
+        border-color: #ff007a;
+        box-shadow: 0 0 20px rgba(255, 0, 122, 0.4);
+    }
+}
+
+/* ================== FULLSCREEN OVERLAY (JS POWERED) ================== */
+/* This overlay lives at body level to guarantee true fullscreen */
+#fullscreen-card-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 9999;
+    display: none;
+    /* Hidden by default */
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#fullscreen-card-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Fullscreen Background Image */
+.fs-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* Close Button */
+.fs-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 30px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    /* Centered X */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Fullscreen Content */
+.fs-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 20px 20px;
+    /* Top padding 60px to clear close button, but move title up */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, transparent 30%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.fs-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ff007a;
+    text-align: center;
+    margin-top: 0;
+    /* REMOVED MARGIN to lift it up */
+    line-height: 1.1;
+    text-shadow: 0 2px 10px #000;
+}
+
+.fs-desc {
+    font-size: 18px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+
+@media (max-width: 640px) {
+
+    .hero-content {
+        padding-top: 96px;
+        padding-bottom: 64px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Font Resizing for Visibility */
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .section-intro {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    /* === COCKTAILS MOBILE === */
+
+
+    /* na telefonima datum / broj gostiju jedan ispod drugog da ništa ne izlazi iz ivice */
+    .form-row.two-cols {
+        flex-direction: column;
+    }
+}
+
+/* =============== PRISTUPAČNOST (FOCUS) =============== */
+
+/* Zadržavamo transparent na tap */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom focus stil umjesto uklanjanja */
+:focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Fallback za starije browsere ako je potrebno, ili specifični elementi */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ========================================= */
+/* BRUTAL MENU SLIDER CSS            */
+/* ========================================= */
+
+/* SLIDER CONTROLS (Novi gumbi za strelice) */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    font-size: 30px;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 100;
+    transition: 0.3s;
+    user-select: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-nav:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+.prev-btn {
+    left: 20px;
+}
+
+.next-btn {
+    right: 20px;
+}
+
+/* FADE ANIMACIJA ZA SLAJDOVE */
+.fade {
+    animation-name: fade;
+    animation-duration: 0.6s;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0.4;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* CONTAINER SETUP - IZMJENA ZA SLIDER */
+.flyer-container {
+    display: none;
+    /* Sakriveno po defaultu */
+    position: relative;
+    width: 95%;
+    max-width: 1500px;
+    height: auto;
+    min-height: 700px;
+    transition: all 0.3s ease;
+    margin: 0 auto 40px auto;
+}
+
+/* Klasa koja prikazuje aktivni meni */
+.flyer-container.active {
+    display: flex;
+    /* Prikazano kao flex */
+}
+
+/* ZAMJENA ZA STARI .section UNUTAR MENIJA -> SADA JE .menu-col */
+.menu-col {
+    width: 33.33%;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    position: relative;
+}
+
+.info-box {
+    height: 100%;
+    padding: 25px;
+    z-index: 2;
+    position: relative;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* POZADINE I BOJE (SLIKE IZ WHATSAPPA) */
+.info-box-bg {
+    position: relative;
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.info-box-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: background 0.3s ease;
+}
+
+/* Slike pozadine - Provjeri putanje slika! */
+.bg-menu1 {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.48.jpeg');
+}
+
+.bg-menu1::before {
+    background: linear-gradient(to bottom, rgba(0, 20, 30, 0.85), rgba(0, 10, 20, 0.95));
+}
+
+.bg-menu2 {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.47 (4).jpeg');
+}
+
+.bg-menu2::before {
+    background: linear-gradient(to bottom, rgba(5, 25, 5, 0.85), rgba(0, 15, 0, 0.95));
+}
+
+.bg-menu3 {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.46 (3).jpeg');
+}
+
+.bg-menu3::before {
+    background: linear-gradient(to bottom, rgba(30, 25, 5, 0.85), rgba(15, 10, 0, 0.95));
+}
+
+.bg-menu4 {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.46 (2).jpeg');
+    opacity: 15;
+}
+
+.bg-menu4::before {
+    background: rgba(249, 249, 249, 0.92);
+}
+
+.bg-menu5 {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.47 (2).jpeg');
+    background-position: top center;
+}
+
+.bg-menu5::before {
+    background: linear-gradient(to bottom, rgba(26, 0, 26, 0.7), rgba(26, 0, 26, 0.95));
+}
+
+.bg-menu6-left {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.45.jpeg');
+}
+
+.bg-menu6-left::before {
+    background: linear-gradient(to bottom, rgba(40, 5, 5, 0.85), rgba(20, 0, 0, 0.95));
+}
+
+.bg-menu6-right {
+    background-image: url('WhatsApp Image 2026-01-28 at 15.05.47 (3).jpeg');
+}
+
+.bg-menu6-right::before {
+    background: linear-gradient(to bottom, rgba(40, 5, 5, 0.85), rgba(20, 0, 0, 0.95));
+}
+
+/* --- MENI 1 --- */
+.menu-slide-1.flyer-container {
+    background: #1e1e24;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.15);
+}
+
+.menu-slide-1 .corner-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-top: 5px solid #00ffff;
+    border-left: 5px solid #00ffff;
+    z-index: 3;
+}
+
+.menu-slide-1 .corner-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-bottom: 5px solid #00ffff;
+    border-right: 5px solid #00ffff;
+    z-index: 3;
+}
+
+.menu-slide-1 .menu-col {
+    border-right: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.menu-slide-1 .menu-col:last-child {
+    border-right: none;
+}
+
+.menu-slide-1 .main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    color: #00ffff;
+    margin-bottom: 5px;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+    line-height: 1;
+}
+
+.menu-slide-1 .sub-title {
+    font-size: 24px;
+    color: #00ffff;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-slide-1 .category-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #00ffff;
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.5);
+    padding-bottom: 10px;
+}
+
+.menu-slide-1 .info-box {
+    border-left: 4px solid #00ffff;
+}
+
+.menu-slide-1 .info-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: #00ffff;
+    display: flex;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-slide-1 .check {
+    color: #00ffff;
+    margin-right: 12px;
+    font-size: 16px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.menu-slide-1 .info-item span {
+    color: #e0e0e0;
+    font-weight: 400;
+    font-size: 11px;
+    display: block;
+    margin-top: 4px;
+    text-transform: none;
+}
+
+.menu-slide-1 .menu-item {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.menu-slide-1 .menu-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    border-left: 2px solid #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.menu-slide-1 .menu-item h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    color: #00ffff;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-slide-1 .menu-item p {
+    font-size: 11px;
+    color: #ccc;
+}
+
+/* --- MENI 2 --- */
+.menu-slide-2.flyer-container {
+    background-color: #0a0a0a;
+    border: 2px solid #39ff14;
+    box-shadow: 0 0 40px rgba(57, 255, 20, 0.2);
+}
+
+.menu-slide-2 .corner-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 100px;
+    border-top: 6px solid #39ff14;
+    border-left: 6px solid #39ff14;
+    z-index: 3;
+}
+
+.menu-slide-2 .corner-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    border-bottom: 6px solid #39ff14;
+    border-right: 6px solid #39ff14;
+    z-index: 3;
+}
+
+.menu-slide-2 .menu-col {
+    border-right: 1px solid rgba(57, 255, 20, 0.2);
+}
+
+.menu-slide-2 .menu-col:last-child {
+    border-right: none;
+}
+
+.menu-slide-2 .main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    color: #39ff14;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+    line-height: 1;
+}
+
+.menu-slide-2 .sub-title {
+    font-size: 24px;
+    background: #39ff14;
+    color: #000;
+    display: inline-block;
+    padding: 2px 10px;
+    transform: skew(-10deg);
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.menu-slide-2 .category-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #39ff14;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #39ff14;
+    padding-bottom: 5px;
+}
+
+.menu-slide-2 .info-box {
+    border-left: 4px solid #39ff14;
+}
+
+.menu-slide-2 .info-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e0e0e0;
+    display: flex;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-slide-2 .check {
+    color: #39ff14;
+    margin-right: 12px;
+    font-size: 18px;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+.menu-slide-2 .info-item span {
+    color: #ccc;
+    font-weight: 400;
+    font-size: 11px;
+    display: block;
+    margin-top: 3px;
+    text-transform: none;
+}
+
+.menu-slide-2 .menu-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.menu-slide-2 .menu-item:hover {
+    background: rgba(57, 255, 20, 0.1);
+    border: 1px solid #39ff14;
+    transform: translateX(5px);
+}
+
+.menu-slide-2 .menu-item h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    color: #39ff14;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-slide-2 .menu-item p {
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* --- MENI 3 --- */
+.menu-slide-3.flyer-container {
+    background-color: #020d1c;
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+.menu-slide-3 .corner-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-top: 5px solid #d4af37;
+    border-left: 5px solid #d4af37;
+    z-index: 3;
+}
+
+.menu-slide-3 .corner-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-bottom: 5px solid #d4af37;
+    border-right: 5px solid #d4af37;
+    z-index: 3;
+}
+
+.menu-slide-3 .menu-col {
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.menu-slide-3 .menu-col:last-child {
+    border-right: none;
+}
+
+.menu-slide-3 .main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 5px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+}
+
+.menu-slide-3 .sub-title {
+    font-size: 24px;
+    color: #fceeb5;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-slide-3 .category-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #d4af37;
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+    padding-bottom: 10px;
+}
+
+.menu-slide-3 .info-box {
+    border-left: 4px solid #d4af37;
+}
+
+.menu-slide-3 .info-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d4af37;
+    display: flex;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-slide-3 .check {
+    color: #d4af37;
+    margin-right: 12px;
+    font-size: 16px;
+    text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+.menu-slide-3 .info-item span {
+    color: #ddd;
+    font-weight: 400;
+    font-size: 11px;
+    display: block;
+    margin-top: 4px;
+    text-transform: none;
+}
+
+.menu-slide-3 .menu-item {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px 12px;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.menu-slide-3 .menu-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-left: 2px solid #d4af37;
+}
+
+.menu-slide-3 .menu-item h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    color: #d4af37;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-slide-3 .menu-item p {
+    font-size: 11px;
+    color: #ccc;
+}
+
+/* --- MENI 4 --- */
+.menu-slide-4.flyer-container {
+    background-color: #f9f9f9;
+    border: 2px solid #c5a059;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.menu-slide-4 .corner-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-top: 6px solid #c5a059;
+    border-left: 6px solid #c5a059;
+    z-index: 3;
+}
+
+.menu-slide-4 .corner-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-bottom: 6px solid #c5a059;
+    border-right: 6px solid #c5a059;
+    z-index: 3;
+}
+
+.menu-slide-4 .menu-col {
+    border-right: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.menu-slide-4 .menu-col:last-child {
+    border-right: none;
+}
+
+.menu-slide-4 .main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    color: #c5a059;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.menu-slide-4 .sub-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-slide-4 .wedding-note {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: #c5a059;
+    margin-bottom: 30px;
+}
+
+.menu-slide-4 .category-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #c5a059;
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgba(197, 160, 89, 0.5);
+    padding-bottom: 10px;
+}
+
+.menu-slide-4 .info-box {
+    border-left: 4px solid #c5a059;
+}
+
+.menu-slide-4 .info-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-slide-4 .check {
+    color: #c5a059;
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.menu-slide-4 .info-item span {
+    color: #666;
+    font-weight: 500;
+    font-size: 11px;
+    display: block;
+    margin-top: 4px;
+    text-transform: none;
+}
+
+.menu-slide-4 .menu-item {
+    background: #fff;
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.menu-slide-4 .menu-item:hover {
+    border-color: #c5a059;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.2);
+}
+
+.menu-slide-4 .menu-item h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    color: #c5a059;
+    margin-bottom: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.menu-slide-4 .menu-item p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* --- MENI 5 --- */
+.menu-slide-5.flyer-container {
+    background-color: #1a001a;
+    border: 2px solid #ff00cc;
+    box-shadow: 0 0 50px rgba(255, 0, 204, 0.25);
+}
+
+.menu-slide-5 .corner-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-top: 5px solid #ff00cc;
+    border-left: 5px solid #ff00cc;
+    z-index: 3;
+}
+
+.menu-slide-5 .corner-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-bottom: 5px solid #ff00cc;
+    border-right: 5px solid #ff00cc;
+    z-index: 3;
+}
+
+.menu-slide-5 .menu-col {
+    border-right: 1px solid rgba(255, 0, 204, 0.2);
+}
+
+.menu-slide-5 .menu-col:last-child {
+    border-right: none;
+}
+
+.menu-slide-5 .main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    color: #ff00cc;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    line-height: 0.9;
+    text-shadow: 0 0 15px rgba(255, 0, 204, 0.5);
+}
+
+.menu-slide-5 .sub-title {
+    font-size: 24px;
+    color: #ff00cc;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-slide-5 .party-note {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.menu-slide-5 .info-box {
+    border-left: 4px solid #ff00cc;
+}
+
+.menu-slide-5 .info-item {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+}
+
+.menu-slide-5 .info-item:hover {
+    background: rgba(255, 0, 204, 0.3);
+    border: 1px solid #ff00cc;
+    box-shadow: 0 0 15px rgba(255, 0, 204, 0.5);
+    transform: translateX(5px);
+}
+
+.menu-slide-5 .check {
+    color: #ff00cc;
+    margin-right: 15px;
+    font-size: 20px;
+    min-width: 25px;
+    text-shadow: 0 0 10px rgba(255, 0, 204, 0.6);
+}
+
+.menu-slide-5 .info-item span {
+    color: #ff99ff;
+    font-weight: 400;
+    font-size: 12px;
+    display: block;
+    margin-top: 2px;
+    text-transform: none;
+}
+
+.menu-slide-5 .crucial {
+    margin-top: 10px;
+    background: rgba(255, 0, 204, 0.2);
+    border: 1px dashed #ff00cc;
+}
+
+.menu-slide-5 .crucial:hover {
+    background: rgba(255, 0, 204, 0.4);
+    border-style: solid;
+}
+
+/* --- MENI 6 --- */
+.menu-slide-6.flyer-container {
+    background-color: #0d0000;
+    border: 2px solid #ff3333;
+    box-shadow: 0 0 50px rgba(255, 51, 51, 0.2);
+}
+
+.menu-slide-6 .corner-top-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-top: 6px solid #ff3333;
+    border-left: 6px solid #ff3333;
+    z-index: 3;
+}
+
+.menu-slide-6 .corner-bottom-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    border-bottom: 6px solid #ff3333;
+    border-right: 6px solid #ff3333;
+    z-index: 3;
+}
+
+.menu-slide-6 .menu-col {
+    border-right: 1px solid rgba(255, 51, 51, 0.2);
+}
+
+.menu-slide-6 .menu-col:last-child {
+    border-right: none;
+}
+
+.menu-slide-6 .big-18 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 180px;
+    font-weight: 700;
+    color: #ff3333;
+    line-height: 0.8;
+    text-shadow: 5px 5px 0px rgba(255, 255, 255, 0.1);
+}
+
+.menu-slide-6 .bday-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #fff;
+    transform: rotate(-5deg) translateY(-20px);
+    text-shadow: 0 0 10px #ff3333;
+}
+
+.menu-slide-6 .capacity {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: #ff3333;
+    border-top: 1px solid #ff3333;
+    border-bottom: 1px solid #ff3333;
+    padding: 5px 0;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.menu-slide-6 .main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.menu-slide-6 .main-title span {
+    color: #ff3333;
+}
+
+.menu-slide-6 .sub-title {
+    font-size: 24px;
+    color: #ff3333;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-slide-6 .info-box {
+    border-left: 4px solid #ff3333;
+}
+
+.menu-slide-6 .info-item {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+}
+
+.menu-slide-6 .info-item:hover {
+    background: rgba(255, 51, 51, 0.15);
+    border: 1px solid #ff3333;
+    transform: translateX(5px);
+}
+
+.menu-slide-6 .check {
+    color: #ff3333;
+    margin-right: 15px;
+    font-size: 20px;
+    min-width: 25px;
+    text-shadow: 0 0 10px rgba(255, 51, 51, 0.8);
+}
+
+.menu-slide-6 .info-item span {
+    color: #ff9999;
+    font-weight: 400;
+    font-size: 12px;
+    display: block;
+    margin-top: 2px;
+    text-transform: none;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 1200px) {
+    .flyer-container {
+        width: 100% !important;
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+        margin: 0;
+        padding-bottom: 40px;
+        /* Prostor za skrol */
+    }
+
+    /* Navigacija na mobilnom - malo manje upadljiva */
+    .slider-nav {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.7);
+        top: 50%;
+    }
+
+    .prev-btn {
+        left: 5px;
+    }
+
+    .next-btn {
+        right: 5px;
+    }
+
+    .menu-col,
+    .menu-slide-1 .menu-col,
+    .menu-slide-2 .menu-col,
+    .menu-slide-3 .menu-col,
+    .menu-slide-4 .menu-col,
+    .menu-slide-5 .menu-col,
+    .menu-slide-6 .menu-col {
+        width: 100%;
+        padding: 30px 20px;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .corner-top-left,
+    .corner-bottom-right {
+        display: none;
+    }
+
+    .main-title,
+    .menu-slide-1 .main-title,
+    .menu-slide-2 .main-title,
+    .menu-slide-3 .main-title,
+    .menu-slide-4 .main-title,
+    .menu-slide-5 .main-title,
+    .menu-slide-6 .main-title {
+        font-size: 45px !important;
+    }
+
+    .sub-title,
+    .menu-slide-1 .sub-title,
+    .menu-slide-2 .sub-title,
+    .menu-slide-3 .sub-title,
+    .menu-slide-4 .sub-title,
+    .menu-slide-5 .sub-title,
+    .menu-slide-6 .sub-title {
+        font-size: 18px !important;
+        margin-bottom: 20px;
+    }
+
+    .menu-slide-6 .big-18 {
+        font-size: 120px;
+    }
+
+    .menu-slide-6 .bday-text {
+        font-size: 40px;
+    }
+
+    .menu-slide-5 .party-note {
+        font-size: 35px;
+    }
+
+    .menu-grid {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .menu-item {
+        padding: 10px;
+    }
+
+    .menu-item h3 {
+        font-size: 13px !important;
+    }
+
+    .menu-item p {
+        font-size: 10px !important;
+    }
+
+    .menu-slide-1 .menu-col {
+        border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .menu-slide-2 .menu-col {
+        border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    }
+
+    .menu-slide-3 .menu-col {
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .menu-slide-4 .menu-col {
+        border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    .menu-slide-5 .menu-col {
+        border-bottom: 1px solid rgba(255, 0, 204, 0.2);
+    }
+
+    .menu-slide-6 .menu-col {
+        border-bottom: 1px solid rgba(255, 51, 51, 0.2);
+    }
+
+    .menu-col:last-child {
+        border-bottom: none !important;
+    }
+}

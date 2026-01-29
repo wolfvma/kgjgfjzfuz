@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jovan Janjić Cocktails</title>
+
+    <meta name="description"
+        content="Profesionalni koktel bar na tvojoj lokaciji – festivali, privatne žurke, svadbe i rođendani. Jovan Janjić Cocktails.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jovan Janjić Cocktails">
+    <meta property="og:description" content="Profesionalni koktel bar na tvojoj lokaciji – za sve vrste proslava.">
+    <meta property="og:image" content="img/jovan-hero.png">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@700&family=Great+Vibes&family=Oswald:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto+Condensed:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span class="logo-main">Jovan Janjić</span>
+                <span class="logo-sub">Cocktails</span>
+            </div>
+
+            <button class="nav-toggle" aria-label="Otvori meni" aria-expanded="false">
+                <span class="nav-icon">🍸</span>
+            </button>
+
+            <nav class="nav">
+                <a href="#pocetna">Početna</a>
+                <a href="#meni">Meni</a>
+                <a href="#kokteli">Kokteli</a>
+                <a href="#omeni">O meni</a>
+                <a href="#rezervacije">Rezervacije</a>
+                <a href="#lokacija" class="nav-contact">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="pocetna" class="hero">
+        <div class="hero-bg" style="background-image: url('img/jovan-hero.png');"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <h1>Treba ti koktel majstor za događaj?</h1>
+            <p>
+                Profesionalni koktel bar na tvojoj lokaciji – festivali, privatne žurke,
+                svadbe, rođendani, firme i svi događaji gdje želiš da se pamti atmosfera.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#rezervacije" class="btn btn-primary">Rezerviši termin</a>
+                <a href="https://wa.me/38766034033" target="_blank" class="btn btn-outline">
+                    WhatsApp
+                </a>
+                <a href="https://www.instagram.com/deda_mrazzz_brada/" target="_blank" class="btn btn-ghost">
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="menu-slider-container" style="position: relative; min-height: 100vh; background: transparent;">
+        <div id="meni" style="position: absolute; top: -80px; left: 0;"></div>
+
+        <div class="page-header" style="text-align: left; margin: 40px auto 20px; width: 95%; max-width: 1500px;">
+            <h2
+                style="font-family: 'Oswald', sans-serif; font-size: 40px; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; background: linear-gradient(90deg, #ff0080, #7928ca); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
+                NAŠ MENI
+            </h2>
+            <div
+                style="height: 4px; width: 100px; background: linear-gradient(90deg, #ff0080, #7928ca, #ff0080); margin-bottom: 20px; border-radius: 2px;">
+            </div>
+            <p
+                style="font-family: 'Montserrat', sans-serif; color: #b0b0b0; font-size: 16px; line-height: 1.6; max-width: 700px;">
+                Ovo je digitalna verzija tvoje fizičke karte. Klikom na karticu otvara se kompletan spisak koktela i šta
+                sve cijena obuhvata.
+            </p>
+        </div>
+
+        <div class="slider-nav prev-btn" onclick="changeSlide(-1)">&#10094;</div>
+        <div class="slider-nav next-btn" onclick="changeSlide(1)">&#10095;</div>
+
+        <div class="menu-slide-1 flyer-container fade active">
+            <div class="corner-top-left"></div>
+            <div class="corner-bottom-right"></div>
+            <div class="menu-col">
+                <h1 class="main-title">MENI 1</h1>
+                <p class="sub-title">CIJENA OBUHVATA</p>
+                <div class="info-box info-box-bg bg-menu1">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>2 KOKTEL MAJSTORA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>OSTAJANJE 4 SATA<span>(svaki dodatni sat +100 km)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>ALKOHOLNO PIĆE<span>(Džin – Rum – Vodka)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>POKRETNI KOKTEL ŠANK</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>17 VRSTA KOKTELA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>SOKOVI POTREBNI ZA KOKTELE<span>(soda voda, sirupi i likeri)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>DEHIDRIRANO VOĆE<span>(narandža, limun, limeta…)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>40 KG LEDA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>PLASTIČNE KOKTEL ČAŠE<span>(frapé slamke, crne elegantne / šarene)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="margin-top: 0;">COCKTAILS</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>MOJITO</h3>
+                        <p>Rum, sirup mojito, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>CUBA LIBRE</h3>
+                        <p>Rum, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BLUE LAGOON</h3>
+                        <p>Vodka, super sok, plavi curaçao, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>LONG ISLAND BY US</h3>
+                        <p>Gin, Rum, Vodka, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BAZILISK</h3>
+                        <p>Gin, sirup zova, super sok, tonik / sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>TOM COLIN’S</h3>
+                        <p>Gin, jednostavni sirup, super sok, soda voda / roze grejp</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>PEACH HARMONY</h3>
+                        <p>Gin, sirup breskva, super sok, tonik</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>STRAWBERRY BLISS</h3>
+                        <p>Gin, sirup jagoda, super sok, tonik</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>STRAWBERRY MOJITO</h3>
+                        <p>Rum, sirup mojito, sirup jagoda, super sok, sprite</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="margin-top: 0;">MOCTAILS (bezalkoholni)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>ROMANSA OD JAGODE</h3>
+                        <p>Sirup jagoda, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BRESKVIN BISER</h3>
+                        <p>Sirup breskva, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ZOVIN POLJUPCI</h3>
+                        <p>Sirup zova, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MORE LJUBAVI</h3>
+                        <p>Plavi curaçao, super sok, sprite / soda voda</p>
+                    </div>
+                </div>
+                <div class="category-label">SPARKLING WINE COCKTAILS</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>HUGO ON THE ROCKS</h3>
+                        <p>Sirup zova, proseko, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BELLINI ON THE ROCKS</h3>
+                        <p>Sirup breskva, proseko, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ROSSINI ON THE ROCKS</h3>
+                        <p>Sirup jagoda, proseko, super sok, soda voda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-slide-2 flyer-container fade">
+            <div class="corner-top-left"></div>
+            <div class="corner-bottom-right"></div>
+            <div class="menu-col">
+                <h1 class="main-title">MENI 2</h1>
+                <p class="sub-title">CIJENA OBUHVATA</p>
+                <div class="info-box info-box-bg bg-menu2">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>2 KOKTEL MAJSTORA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>OSTAJANJE 4 SATA<span>(svaki dodatni sat +100 km)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>ALKOHOLNO PIĆE<span>(Džin – Rum – Vodka)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>POKRETNI KOKTEL ŠANK</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>23 VRSTE KOKTELA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>SOKOVI POTREBNI ZA KOKTELE<span>(soda voda, sirupi i likeri)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>DEHIDRIRANO VOĆE<span>(narandža, limun, limeta…)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>40 KG LEDA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>PLASTIČNE KOKTEL ČAŠE<span>(frapé slamke, crne elegantne / šarene)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="margin-top: 0;">COCKTAILS</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>MOJITO BY US</h3>
+                        <p>Rum, sirup mojito, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>CUBA LIBRE</h3>
+                        <p>Rum, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BLUE LAGOON</h3>
+                        <p>Vodka, super sok, plavi curaçao, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>LONG ISLAND BY US</h3>
+                        <p>Gin, Rum, Vodka, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BAZILISK</h3>
+                        <p>Gin, sirup zova, super sok, tonik / sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>PALOMA</h3>
+                        <p>Tequila, sirup grejp, soda voda ili Schweppes Grapefruit</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>SEX ON THE BEACH</h3>
+                        <p>Vodka, sirup breskva, sok od narandže, grenadin</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>TOM COLIN’S</h3>
+                        <p>Gin, jednostavni sirup, super sok, soda voda / roze grejp</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>PEACH HARMONY</h3>
+                        <p>Gin, sirup breskva, super sok, tonik</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>STRAWBERRY BLISS</h3>
+                        <p>Gin, sirup jagoda, super sok, tonik</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>STRAWBERRY MOJITO</h3>
+                        <p>Rum, sirup mojito, sirup jagoda, super sok, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>TEQUILA SUNRISE</h3>
+                        <p>Tequila, sok od narandže, grenadin</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="margin-top: 0;">MOCTAILS (bezalkoholni)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>ROMANSA OD JAGODE</h3>
+                        <p>Sirup jagoda, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BRESKVIN BISER</h3>
+                        <p>Sirup breskva, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ZOVINI POLJUPCI</h3>
+                        <p>Sirup zova, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MORE LJUBAVI</h3>
+                        <p>Plavi curaçao, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>SVE JE SPREMNO ZA PLES</h3>
+                        <p>Sirup grejp, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>LJUBAVNA TAJNA</h3>
+                        <p>Sirup spreminata, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MAGIČNA KUPINA</h3>
+                        <p>Sirup kupina, super sok, sprite / soda voda</p>
+                    </div>
+                </div>
+                <div class="category-label">SPARKLING WINE COCKTAILS</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>HUGO ON THE ROCKS</h3>
+                        <p>Sirup zova, proseko, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>APEROL ON THE ROCKS</h3>
+                        <p>Aperol, proseko, soda voda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-slide-3 flyer-container fade">
+            <div class="corner-top-left"></div>
+            <div class="corner-bottom-right"></div>
+            <div class="menu-col">
+                <h1 class="main-title">MENI 3</h1>
+                <p class="sub-title">CIJENA OBUHVATA</p>
+                <div class="info-box info-box-bg bg-menu3">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>2 KOKTEL MAJSTORA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>OSTAJANJE 6–8 SATI<span>(svaki dodatni sat +100 km)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>ALKOHOLNO PIĆE<span>(Džin, Rum, Vodka, Viski, Tekila, Aperol, Proseko, Triple
+                                    sek)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>POKRETNI KOKTEL ŠANK</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>35 VRSTA KOKTELA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>SOKOVI ZA KOKTELE<span>(soda voda, sirupi i likeri)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>DEHIDRIRANO VOĆE<span>(narandža, limun, limeta…)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>50 KG LEDA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>CRYSTAL ROCKS ČAŠE<span>(frapé slamke, crne elegantne / šarene)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="margin-top: 0;">COCKTAILS</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>MOJITO BY US</h3>
+                        <p>Rum, sirup mojito, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>CUBA LIBRE</h3>
+                        <p>Rum, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BLUE LAGOON</h3>
+                        <p>Vodka, super sok, plavi curaçao, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>LONG ISLAND BY US</h3>
+                        <p>Džin, Rum, Vodka, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BAZILISK</h3>
+                        <p>Džin, sirup zova, super sok, tonik / sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>PALOMA</h3>
+                        <p>Tekila, sirup grejp, soda voda ili Schweppes Grapefruit</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>SEX ON THE BEACH</h3>
+                        <p>Vodka, sirup breskva, sok od narandže, grenadin</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>WHISKEY SOUR</h3>
+                        <p>Viski, super sok, sirup šećer, bjelance</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>JACKIE FIZZ</h3>
+                        <p>Jack Daniel’s, super sok, sirup šećer, soda voda / sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>JACK APPLE FIZZ</h3>
+                        <p>Jack Daniel’s Tennessee Apple, soda voda / sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>GIN FIZZ</h3>
+                        <p>Džin, sirup šećer, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MOSCOW MULE</h3>
+                        <p>Vodka, ginger beer, super sok</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>TOM COLIN’S</h3>
+                        <p>Džin, jednostavni sirup, super sok, soda voda / roze grejp</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>PEACH HARMONY</h3>
+                        <p>Džin, sirup breskva, super sok, tonik</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>STRAWBERRY BLISS</h3>
+                        <p>Džin, sirup jagoda, super sok, tonik</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>STRAWBERRY MOJITO</h3>
+                        <p>Rum, sirup mojito, sirup jagoda, super sok, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>TEQUILA SUNRISE</h3>
+                        <p>Tekila, sok od narandže, grenadin</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MARGARITA ON THE ROCKS</h3>
+                        <p>Tekila, Triple sek, super sok</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MARGARITA BY DEDA MRAZ</h3>
+                        <p>Tekila, Triple sek, sirup jagoda, super sok</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>GIMLET</h3>
+                        <p>Džin, super sok</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>DAIQUIRI</h3>
+                        <p>Bijeli rum, sirup šećer, super sok</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>LONDON MULE</h3>
+                        <p>Džin, super sok, ginger beer</p>
+                    </div>
+                </div>
+                <div class="category-label">MOCTAILS (bezalkoholni)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>ROMANSA OD JAGODE</h3>
+                        <p>Sirup jagoda, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BRESKVIN BISER</h3>
+                        <p>Sirup breskva, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ZOVINI POLJUPCI</h3>
+                        <p>Sirup zova, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MORE LJUBAVI</h3>
+                        <p>Plavi curaçao, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ĐINA ZA PLES</h3>
+                        <p>Sirup grejp, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>GINIJEVA TAJNA</h3>
+                        <p>Sirup spreminata, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MAGIČNA KUPINA</h3>
+                        <p>Sirup kupina, super sok, sprite</p>
+                    </div>
+                </div>
+                <div class="category-label">SPARKLING WINE COCKTAILS</div>
+                <div class="menu-grid" style="margin-bottom: 0;">
+                    <div class="menu-item">
+                        <h3>HUGO ON THE ROCKS</h3>
+                        <p>Sirup zova, proseko, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BELLINI ON THE ROCKS</h3>
+                        <p>Sirup breskva, proseko, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ROSSINI ON THE ROCKS</h3>
+                        <p>Sirup jagoda, proseko, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>APEROL ON THE ROCKS</h3>
+                        <p>Aperol, proseko, soda voda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-slide-4 flyer-container fade">
+            <div class="corner-top-left"></div>
+            <div class="corner-bottom-right"></div>
+            <div class="menu-col">
+                <h1 class="main-title">MENI 4</h1>
+                <p class="sub-title">CIJENA OBUHVATA</p>
+                <p class="wedding-note">(dolazak mladenaca)</p>
+                <div class="info-box info-box-bg bg-menu4">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>2 KOKTEL MAJSTORA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>OSTAJANJE 2 SATA<span>(svaki dodatni sat +100 km)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>ALKOHOLNO PIĆE<span>(Džin – Rum – Vodka)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>POKRETNI KOKTEL ŠANK</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>10 VRSTA KOKTELA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>SOKOVI ZA KOKTELE<span>(soda voda, sirupi i likeri)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>DEHIDRIRANO VOĆE<span>(narandža, limun, limeta…)</span></div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>20 KG LEDA</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>PLASTIČNE KOKTEL ČAŠE<span>(frapé slamke, crne elegantne / šarene)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="margin-top: 0;">KOKTELI</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>MOJITO</h3>
+                        <p>Rum, sirup mojito, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>CUBA LIBRE</h3>
+                        <p>Rum, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>BLUE LAGOON</h3>
+                        <p>Vodka, super sok, plavi curaçao, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>LONG ISLAND BY US</h3>
+                        <p>Džin, Rum, Vodka, super sok, koka-kola</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>TOM COLIN’S</h3>
+                        <p>Džin, jednostavni sirup, super sok, soda voda / roze grejp</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+                <div class="category-label" style="opacity: 0;">-</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>SKINNY BEACH</h3>
+                        <p>Vodka, super sok, soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MOJITO VIRGIN (bezalkoholni)</h3>
+                        <p>Sirup mojito, super sok, sprite</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>STRAWBERRY BLISS</h3>
+                        <p>Džin, sirup jagoda, super sok, tonik</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>ROMANSA OD JAGODE</h3>
+                        <p>Sirup jagoda, super sok, sprite / soda voda</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>MORE LJUBAVI</h3>
+                        <p>Plavi curaçao, super sok, sprite / soda voda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-slide-5 flyer-container fade">
+            <div class="corner-top-left"></div>
+            <div class="corner-bottom-right"></div>
+            <div class="menu-col">
+                <p class="party-note">Djevojačke proslave</p>
+                <h1 class="main-title">MENI 5</h1>
+                <p class="sub-title">CIJENA OBUHVATA</p>
+            </div>
+            <div class="menu-col">
+                <div class="info-box info-box-bg bg-menu5">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>1 KOKTEL MAJSTOR</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>OSTAJANJE 3H</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>POKRETNI KOKTEL ŠANK</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>PLASTIČNE ČAŠE<span>(frape slamke)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-col">
+
+                <div class="info-box">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>DEHIDRIRANO VOĆE</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>LIKERI I SIRUPI</div>
+                        </div>
+                        <div class="info-item crucial">
+                            <span class="check">✔</span>
+                            <div>VI OBEZBJEĐUJETE ALKOHOL, SOKOVE, LED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-slide-6 flyer-container fade">
+            <div class="corner-top-left"></div>
+            <div class="corner-bottom-right"></div>
+
+            <div class="menu-col" style="justify-content:center; align-items:center;">
+                <div class="big-18">18</div>
+                <div class="bday-text">Birthday</div>
+                <div class="capacity">do 40 osoba</div>
+            </div>
+
+            <div class="menu-col">
+                <h1 class="main-title">MENI 6</h1>
+                <p class="sub-title">CIJENA OBUHVATA</p>
+                <div class="info-box info-box-bg bg-menu6-left">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>1 KOKTEL MAJSTOR</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>OSTAJANJE 3H</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>POKRETNI KOKTEL ŠANK</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>PLASTIČNE ČAŠE<span>(frape slamke)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-col">
+                <div class="info-box info-box-bg bg-menu6-right" style="padding-top: 100px;">
+                    <div class="info-list">
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>DEHIDRIRANO VOĆE</div>
+                        </div>
+                        <div class="info-item"><span class="check">✔</span>
+                            <div>LIKERI I SIRUPI</div>
+                        </div>
+                        <div class="info-item" style="border: 1px dashed #ff3333; margin-top: 20px;">
+                            <span class="check">✔</span>
+                            <div>VI OBEZBJEĐUJETE ALKOHOL, SOKOVE, LED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section id="kokteli" class="section">
+        <div class="container">
+            <h2 class="section-title">Naši Kokteli</h2>
+            <p class="section-intro">
+                Svaki koktel je priča – prilagođavam meni tvom događaju, gostima i atmosferi.
+                Od klasičnih recepata do autorskih kombinacija koje pamti cijelo društvo.
+            </p>
+
+            <div class="cocktails-grid">
+                <article class="cocktail-card" data-img="img/koktel.png">
+                    <div class="card-inner">
+                        <div class="card-bg" style="background-image: url('img/koktel.png');"></div>
+                        <div class="card-content">
+                            <h3>Golden Sunset</h3>
+                            <p class="card-desc">
+                                Voćni koktel sa notama citrusa i tropskog voća, idealan za ljetne
+                                žurke i dnevne evente.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cocktail-card" data-img="img/cocktail.jpg">
+                    <div class="card-inner">
+                        <div class="card-bg" style="background-image: url('img/cocktail.jpg');"></div>
+                        <div class="card-content">
+                            <h3>Black &amp; Gold Sour</h3>
+                            <p class="card-desc">
+                                Elegantni sour koktel sa intenzivnim ukusom, savršen za večernje
+                                događaje i VIP goste.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cocktail-card" data-img="img/cocktail.jpg">
+                    <div class="card-inner">
+                        <div class="card-bg" style="background-image: url('img/cocktail.jpg');"></div>
+                        <div class="card-content">
+                            <h3>Tropical Madness</h3>
+                            <p class="card-desc">
+                                Šaren, sladak i opasno pitak – koktel koji podiže raspoloženje
+                                na maksimum.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cocktail-card" data-img="img/cocktail.jpg">
+                    <div class="card-inner">
+                        <div class="card-bg" style="background-image: url('img/cocktail.jpg');"></div>
+                        <div class="card-content">
+                            <h3>Smoky Gentleman</h3>
+                            <p class="card-desc">
+                                Jači, barski koktel za ljubitelje ozbiljnijeg ukusa i premium
+                                iskustva.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cocktail-card full-width" data-img="img/cocktail.jpg">
+                    <div class="card-inner">
+                        <div class="card-bg" style="background-image: url('img/cocktail.jpg');"></div>
+                        <div class="card-content">
+                            <h3>Custom kokteli po želji</h3>
+                            <p class="card-desc">
+                                Za veće događaje i specijalne prilike kreiram poseban koktel meni
+                                sa tvojim imenom ili imenom brenda. Dogovaramo stil, ukuse i
+                                prezentaciju tako da tvoj događaj dobije svoj potpis.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="omeni" class="section section-dark">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title">O meni</h2>
+                <p>
+                    Ja sam <strong>Jovan Janjić</strong>, koktel majstor koji voli dobru
+                    atmosferu, dobar miks i zadovoljne goste.
+                </p>
+                <p>
+                    Počeo sam iz ljubavi prema piću i druženju, a danas radim koktel barove
+                    na različitim događajima – od malih privatnih proslava do velikih
+                    festivala.
+                </p>
+                <p>
+                    Kod mene nema “samo da sipamo nešto”. Svaki koktel je pažljivo
+                    osmišljen, vizuelno jak i ukusa koji se pamti. Prilagođavam se ekipi,
+                    muzici i stilu događaja, tako da tvoj event dobije svoj prepoznatljiv
+                    koktel potpis.
+                </p>
+
+                <ul class="tag-list">
+                    <li>Privatne žurke</li>
+                    <li>Rođendani</li>
+                    <li>Svadbe</li>
+                    <li>Korporativni eventi</li>
+                    <li>Festivali</li>
+                    <li>Specijalne koktel večeri u lokalima</li>
+                </ul>
+            </div>
+
+            <div class="about-photo">
+                <img src="img/jovan-bar.png" alt="Jovan Janjić iza bara">
+            </div>
+        </div>
+    </section>
+
+    <section id="rezervacije" class="section">
+        <div class="container">
+            <h2 class="section-title">Rezervacije</h2>
+            <p class="section-intro">
+                Što prije rezervišeš termin – veća je šansa da je datum slobodan.
+                Pošalji osnovne informacije i javljam se u najkraćem roku.
+            </p>
+
+            <div class="reservation-layout">
+                <div class="reservation-options">
+                    <h3>Brza rezervacija</h3>
+                    <p>Izaberi način koji ti najviše odgovara:</p>
+
+                    <ul class="reservation-list">
+                        <li>
+                            📲 <strong>WhatsApp:</strong><br>
+                            <a href="https://wa.me/38766034033" target="_blank">
+                                Klikni ovdje i pošalji poruku
+                            </a><br>
+                            (Predlog poruke: “Zdravo, želim da rezervišem koktel uslugu.
+                            Datum: __ Lokacija: __ Broj gostiju: __ Tip događaja: __”)
+                        </li>
+                        <li>
+                            📸 <strong>Instagram:</strong><br>
+                            <a href="https://www.instagram.com/deda_mrazzz_brada/" target="_blank">
+                                @deda_mrazzz_brada
+                            </a>
+                        </li>
+                        <li>
+                            ☎️ <strong>Telefon / Viber:</strong><br>
+                            <a href="tel:+38766034033">066 034 033</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="reservation-form">
+                    <h3>Ili pošalji upit sa sajta</h3>
+                    <form>
+                        <div class="form-row">
+                            <label for="ime">Ime i prezime</label>
+                            <input type="text" id="ime" name="ime" placeholder="Tvoje ime">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="telefon">Telefon</label>
+                            <input type="tel" id="telefon" name="telefon" placeholder="Broj telefona">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="example@mail.com">
+                        </div>
+
+                        <div class="form-row two-cols">
+                            <div>
+                                <label for="datum">Datum događaja</label>
+                                <input type="date" id="datum" name="datum">
+                            </div>
+                            <div>
+                                <label for="gosti">Broj gostiju</label>
+                                <input type="number" id="gosti" name="gosti" min="1" placeholder="npr. 50">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="lokacija">Lokacija</label>
+                            <input type="text" id="lokacija" name="lokacija" placeholder="Grad / mjesto">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="tip">Tip događaja</label>
+                            <input type="text" id="tip" name="tip" placeholder="privatna žurka, firma, svadba...">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="poruka">Poruka / posebne želje</label>
+                            <textarea id="poruka" name="poruka" rows="4"
+                                placeholder="Napiši sve što je bitno..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <button type="submit" class="btn btn-primary full-width">
+                                Pošalji upit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokacija" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Lokacija & kontakt</h2>
+
+            <div class="location-grid">
+                <div>
+                    <p>
+                        Radimo na terenu – koktel bar dolazi kod tebe. Dostupan sam za
+                        događaje u tvom gradu i okolini, a za veće evente moguć je dolazak
+                        i dalje uz dogovor.
+                    </p>
+
+                    <p class="highlight">
+                        🌍 Region: Bosna i Hercegovina, Crna Gora, Srbija(po dogovoru)
+                    </p>
+                </div>
+
+                <div class="contact-block">
+                    <h3>Kontakt</h3>
+                    <p>📞 Telefon / Viber / WhatsApp:<br>
+                        <a href="tel:+38766034033">066 034 033</a>
+                    </p>
+                    <p>📸 Instagram:<br>
+                        <a href="https://www.instagram.com/deda_mrazzz_brada/" target="_blank">
+                            @deda_mrazzz_brada
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> Jovan Janjić Cocktails. Sva prava zadržana.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
